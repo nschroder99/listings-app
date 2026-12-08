@@ -11,6 +11,7 @@
 <script crossorigin src="https://unpkg.com/react@18.3.1/umd/react.production.min.js" integrity="sha384-DGyLxAyjq0f9SPpVevD6IgztCFlnMF6oW/XQGmfe+IsZ8TqEiDrcHkMLKI6fiB/Z"></script>
 <script crossorigin src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js" integrity="sha384-gTGxhz21lVGYNMcdJOyq01Edg0jhn/c22nsx0kyqP0TxaV5WVdsSH1fSDUf5YJj1"></script>
 <script crossorigin src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js" integrity="sha384-0w2KAL2YHP6wKOkUDzkCDGgVvfmHnj02DHeQ6XcHOgTfFsGyonKOpShMH1x6nk9o"></script>
+<script crossorigin src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js" integrity="sha384-mZT2gIty7ZDdOGkxfP6joZcYdMW1Jvj9dRlfpTmaJAKKXTqzygtB22k7FLe+KZC1"></script>
 <style>
   :root {
     --bg: #ffffff; --bg2: #f3f3f0; --text: #1a1a1a; --text2: #6b6b66; --text3: #9b9b96;
@@ -112,6 +113,9 @@
   .bldg-ctrl-note { font-size: 12px; color: var(--text3); font-style: italic; }
   .se-btn { display: block; text-align: center; margin-top: 14px; padding: 11px; border-radius: 8px; background: #185FA5; color: #fff; font-size: 14px; font-weight: 600; text-decoration: none; }
   .se-btn:active { opacity: 0.85; }
+  .qr-btn { display: block; width: 100%; margin-top: 10px; padding: 11px; border-radius: 8px; border: 1px solid #185FA5; background: transparent; color: #185FA5; font-size: 14px; font-weight: 600; cursor: pointer; font-family: inherit; }
+  .qr-btn:hover { background: rgba(24,95,165,0.06); }
+  @media (hover: none), (max-width: 700px) { .qr-btn { display: none; } }   /* desktop only */
   .sync-banner { background: #FAEEDA; color: #854F0B; padding: 9px 14px; font-size: 12px; text-align: center; border-bottom: 0.5px solid #EF9F27; cursor: pointer; }
   .sync-banner:active { opacity: 0.7; }
   .sort-row { display: flex; align-items: center; gap: 6px; padding: 0 16px 6px; }
@@ -196,6 +200,27 @@ const SUPABASE_KEY = 'sb_publishable_OOvTsDO48LGHDm8h9dOv9Q_xienRnIs';
 const ROW_ID = 'main';
 // Only real StreetEasy pages may become a link; anything else (e.g. javascript:) is never put in an href.
 const streetEasyUrl = u => /^https:\/\/([a-z0-9-]+\.)*streeteasy\.com\//i.test(String(u || '').trim()) ? String(u).trim() : null;
+// Elliman listing QR (2026-12-08): a print-ready PNG of a QR code for the listing's elliman.com page.
+// elliman.com/listing/x/<id> redirects to the listing's full URL, so the code never goes stale if Elliman renames the slug.
+const ellimanUrl = id => /^[0-9]+$/.test(String(id || '').trim()) ? 'https://www.elliman.com/listing/x/' + String(id).trim() : null;
+function downloadEllimanQR(id, name) {
+  const url = ellimanUrl(id);
+  if (!url || typeof qrcode !== 'function') return alert('QR code unavailable for this listing.');
+  const qr = qrcode(0, 'M'); qr.addData(url); qr.make();
+  const n = qr.getModuleCount(), quiet = 4, scale = Math.max(1, Math.floor(2000 / (n + 2 * quiet)));
+  const size = (n + 2 * quiet) * scale, c = document.createElement('canvas');
+  c.width = c.height = size;
+  const g = c.getContext('2d');
+  g.fillStyle = '#fff'; g.fillRect(0, 0, size, size); g.fillStyle = '#000';
+  for (let r = 0; r < n; r++) for (let k = 0; k < n; k++) if (qr.isDark(r, k)) g.fillRect((k + quiet) * scale, (r + quiet) * scale, scale, scale);
+  c.toBlob(b => {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(b);
+    a.download = String(name || 'Listing').replace(/[\\/:*?"<>|]+/g, ' ').trim() + ' - Elliman QR.png';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  }, 'image/png');
+}
 const sb = window.supabase && SUPABASE_URL ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
 let lastSyncError = null;
 function withTimeout(promise, ms, label) {
@@ -1462,7 +1487,12 @@ function Detail({
     href: streetEasyUrl(listing.fields.streeteasy_url),
     target: "_blank",
     rel: "noopener noreferrer"
-  }, "View on StreetEasy ↗"))), /*#__PURE__*/React.createElement(SellerSection, {
+  }, "View on StreetEasy ↗"), ellimanUrl(listing.ellimanId) && /*#__PURE__*/React.createElement("button", {
+    className: "qr-btn",
+    type: "button",
+    title: ellimanUrl(listing.ellimanId),
+    onClick: () => downloadEllimanQR(listing.ellimanId, displayName(listing, building))
+  }, "Download Elliman QR code ↓"))), /*#__PURE__*/React.createElement(SellerSection, {
     listing: listing,
     editing: editing,
     updateField: updateField
