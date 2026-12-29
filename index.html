@@ -1060,7 +1060,7 @@ function App() {
       className: "row-price"
     }, l.fields.price || '—')), h("div", {
       className: "row-meta"
-    }, [l.fields.beds && l.fields.beds + ' BR', l.fields.baths && l.fields.baths + ' BA', l.fields.sqft && l.fields.sqft + ' sf'].filter(Boolean).join(' · ') || b && b.name || '', h("span", {
+    }, h("span", null, [l.fields.beds && l.fields.beds + ' BR', l.fields.baths && l.fields.baths + ' BA', l.fields.sqft && l.fields.sqft + ' sf'].filter(Boolean).join(' · ')), h("span", {
       className: 'badge b-' + l.status
     }, STATUS_LABELS[l.status])));
   }), h("button", {
