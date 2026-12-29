@@ -784,6 +784,7 @@ function Photos() {
   const [rows, setRows] = useState(null);
   const [err, setErr] = useState('');
   const [busy, setBusy] = useState(null);
+  const [showOld, setShowOld] = useState(false);
   const load = useCallback(async () => {
     const { data, error } = await sb.from('photo_shoots').select('id,name,state,message,button,code,approved_code,updated_at').order('updated_at', { ascending: false }).limit(60);
     if (error) return setErr('Couldn’t load your shoots. Trying again shortly.');
@@ -808,11 +809,11 @@ function Photos() {
   const h = React.createElement;
   if (!rows) return h('div', { className: 'empty' }, err || 'Loading…');
   const order = ['stopped', 'asking', 'working', 'done'];
-  const sorted = rows.slice().sort((a, b) => order.indexOf(a.state) - order.indexOf(b.state));
-  return h('div', null,
-    err && h('div', { className: 'sync-banner', onClick: load }, err),
-    !sorted.length && h('div', { className: 'empty' }, 'No shoots yet.', h('br'), 'Put a folder in Fotello → Drop shoots here on the Mac.'),
-    sorted.map(s => {
+  // Finished shoots archive themselves a day after finishing. Anything that still needs attention never does.
+  const isOld = s => s.state === 'done' && Date.now() - new Date(s.updated_at) > 864e5;
+  const old = rows.filter(isOld);
+  const sorted = rows.filter(s => !isOld(s)).sort((a, b) => order.indexOf(a.state) - order.indexOf(b.state));
+  const card = s => {
       const sent = s.code && s.approved_code === s.code;
       return h('div', { key: s.id, className: 'shoot' },
         h('div', { className: 'shoot-top' }, h('div', { className: 'shoot-name' }, s.name),
@@ -820,7 +821,13 @@ function Photos() {
         h('div', { className: 'shoot-msg' }, s.message),
         s.button && s.code && h('button', { className: 'shoot-btn' + (s.state === 'stopped' ? ' warn' : ''), disabled: sent || busy === s.id, onClick: () => approve(s) },
           sent ? 'Approved. The Mac will start within a minute.' : busy === s.id ? 'Sending…' : s.button));
-    }));
+  };
+  return h('div', null,
+    err && h('div', { className: 'sync-banner', onClick: load }, err),
+    !sorted.length && h('div', { className: 'empty' }, old.length ? 'Nothing in progress.' : 'No shoots yet.', h('br'), 'Put a folder in Fotello → Drop shoots here on the Mac.'),
+    sorted.map(card),
+    old.length > 0 && h('button', { className: 'seed-btn', 'aria-expanded': showOld, onClick: () => setShowOld(v => !v) }, showOld ? 'Hide archived' : 'Archived (' + old.length + ')'),
+    showOld && old.map(card));
 }
 // Remembered per device so the tab doesn't pop in late; the database still decides what it can load.
 function usePhotoOwner() {
