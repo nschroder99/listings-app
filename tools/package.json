@@ -1,0 +1,1 @@
+{"name":"listings-app-tools","private":true,"type":"module","scripts":{"vendor":"node build-vendor.mjs","test":"node test-server.mjs"},"dependencies":{"@electric-sql/pglite":"0.6.4","@supabase/auth-js":"2.65.1","esbuild":"0.28.2","preact":"10.29.8"}}

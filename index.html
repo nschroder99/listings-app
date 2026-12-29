@@ -2,16 +2,15 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <title>Showing Assistant</title>
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/favicon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<script crossorigin src="https://unpkg.com/react@18.3.1/umd/react.production.min.js" integrity="sha384-DGyLxAyjq0f9SPpVevD6IgztCFlnMF6oW/XQGmfe+IsZ8TqEiDrcHkMLKI6fiB/Z"></script>
-<script crossorigin src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js" integrity="sha384-gTGxhz21lVGYNMcdJOyq01Edg0jhn/c22nsx0kyqP0TxaV5WVdsSH1fSDUf5YJj1"></script>
-<script crossorigin src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js" integrity="sha384-0w2KAL2YHP6wKOkUDzkCDGgVvfmHnj02DHeQ6XcHOgTfFsGyonKOpShMH1x6nk9o"></script>
-<script crossorigin src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js" integrity="sha384-mZT2gIty7ZDdOGkxfP6joZcYdMW1Jvj9dRlfpTmaJAKKXTqzygtB22k7FLe+KZC1"></script>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161817" media="(prefers-color-scheme: dark)">
 <style>
   :root {
     --bg: #ffffff; --bg2: #f3f3f0; --text: #1a1a1a; --text2: #6b6b66; --text3: #9b9b96;
@@ -191,10 +190,59 @@
   .signin-link { display: block; margin: 16px auto 0; background: transparent; border: none; color: var(--text2); font-size: 14px; cursor: pointer; }
   .signin-err { color: var(--danger); font-size: 14px; margin: 0 0 12px; }
 </style>
+<style>
+:root{color-scheme:light;--bg:#fff;--bg2:#f3f4f3;--text:#141615;--text2:#5f6562;--text3:#6c7370;--border:#e6e8e6;--border2:#cfd3d0;--info:#185fa5;--infobg:#e6f1fb;--danger:#c0332f;--on:#fff}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#161817;--bg2:#222524;--text:#f0f1ef;--text2:#a6aca8;--text3:#959b97;--border:#2b2f2d;--border2:#434846;--info:#85b7eb;--infobg:#0c447c;--danger:#f09595;--on:#0c1c2b}}
+:root[data-theme=light]{color-scheme:light;--bg:#fff;--bg2:#f3f4f3;--text:#141615;--text2:#5f6562;--text3:#6c7370;--border:#e6e8e6;--border2:#cfd3d0;--info:#185fa5;--infobg:#e6f1fb;--danger:#c0332f;--on:#fff}
+:root[data-theme=dark]{color-scheme:dark;--bg:#161817;--bg2:#222524;--text:#f0f1ef;--text2:#a6aca8;--text3:#959b97;--border:#2b2f2d;--border2:#434846;--info:#85b7eb;--infobg:#0c447c;--danger:#f09595;--on:#0c1c2b}
+/* Directory look (2026-12-29). Loaded after the original styles. */
+body{font-size:16px}#root{padding-bottom:64px}
+.topbar{border:0;padding:16px 16px 6px}.topbar-title{font-size:22px;font-weight:700;letter-spacing:-.02em}
+.seg button{font-size:14px;padding:8px}.search{display:flex;gap:8px;padding:8px 16px}.search input{flex:1;min-width:0;height:44px;border:0;border-radius:10px;background:var(--bg2);padding:0 14px}
+.sort{height:44px;border:0;border-radius:10px;background:var(--bg2);color:var(--text);font-size:16px;padding:0 10px}
+.search input:focus,.sort:focus{outline:2px solid var(--info)}
+.chips{padding:2px 16px 10px;gap:0 18px;border-bottom:1px solid var(--border)}.chip{border:0;border-radius:0;padding:9px 0;font-size:14px}.chip.on{background:none;color:var(--info);font-weight:650;box-shadow:inset 0 -2px var(--info)}
+.row{padding:10px 16px;border-bottom:1px solid var(--border)}.row-addr{font-size:16px;font-weight:600}.row-price{font-size:16px;font-weight:650;font-variant-numeric:tabular-nums}
+.row-meta{font-size:14px;margin-top:2px;display:flex;justify-content:space-between;gap:12px}
+.badge,.st{background:none;color:inherit;padding:0;margin:0;font-size:14px;font-weight:400;white-space:nowrap}
+.badge::before,.st::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;background:var(--c)}
+.b-coming_soon,.s-coming_soon{--c:#1f9c8f}.b-active,.s-active{--c:#3f9142}.b-contract,.s-contract{--c:#d08a1d}.b-contract_out,.s-contract_out{--c:#3a7fd0}.b-sold,.s-sold{--c:#8a8d8b}.b-archived,.s-archived{--c:#8a7bc4}
+.back{position:sticky;top:0;z-index:10;background:var(--bg);padding:8px 16px;min-height:56px;border:0;color:var(--info);font-weight:600}.back>span{padding:10px 0}
+.edit-toggle{background:var(--bg2);color:var(--text);min-height:40px;border-radius:10px;font-size:15px}.edit-toggle.editing{background:var(--info);color:var(--on)}
+.editing-banner{background:var(--bg2);color:var(--text2);font-size:14px;font-weight:400}
+.hero{padding:6px 16px 18px;border-bottom:1px solid var(--border)}.hero-addr-ro{font-size:26px;font-weight:700;letter-spacing:-.02em;line-height:1.15}
+.hero-area{color:var(--text2);margin-top:3px}.hero-price{font-size:26px;font-weight:700;letter-spacing:-.02em;margin-top:14px;font-variant-numeric:tabular-nums}
+.hero-meta{display:flex;flex-wrap:wrap;gap:2px 16px;color:var(--text2);margin-top:4px;font-size:15px}.st{font-size:15px}
+.status-pick button{font-size:14px;min-height:44px;border:1px solid var(--border)}.status-pick button[class^=on-]{background:var(--info);color:var(--on);border-color:var(--info)}
+.sec{padding:22px 16px 14px;border-bottom:8px solid var(--bg2)}.sec-h{font-size:19px;font-weight:700;letter-spacing:-.01em;text-transform:none;color:var(--text);margin-bottom:6px}.sec-h .src{font-size:14px}
+.fld-ro,.contact-acc-head,.amenity-ro{padding:11px 0;gap:16px;align-items:baseline;font-size:16px}.fld-ro,.contact-acc,.amenity-ro{border-bottom:1px solid var(--border)}
+.fld-ro label,.contact-acc-label{width:auto;font-size:16px;flex:0 0 auto;max-width:48%}.fld-ro .val,.contact-acc-name{font-size:16px;font-weight:600;text-align:right;overflow-wrap:anywhere}
+.fld-ro .val.empty-val,.contact-acc-name.empty-val{font-style:normal}.fld-ro a{color:var(--info);text-decoration:none}.amenity-ro .afee-ro{font-size:16px}
+.contact-acc-chev{font-size:0;width:8px;height:8px;border:solid var(--text2);border-width:0 2px 2px 0;transform:rotate(45deg);align-self:center;margin:-4px 3px 0 0}.contact-acc-chev.open{transform:rotate(225deg)}
+.contact-acc-body{padding:0 0 8px}.contact-acc-body .fld-ro{padding:7px 0}
+.contract-subhead{font-size:16px;font-weight:700;text-transform:none;letter-spacing:0;color:var(--text);border:0;margin:14px 0 0;padding-top:8px}.contract-grp{font-size:16px;margin-top:18px}
+.fld label{font-size:15px;width:122px}.fld input,.fld select,.amenity-row input,.bldg-picker-input{height:44px;font-size:16px;border:1px solid var(--border2);border-radius:10px}
+.note textarea{font-size:16px;border:0;background:var(--bg2);border-radius:10px;padding:12px 14px;line-height:1.45;field-sizing:content}
+.addr-input{font-size:20px;min-height:48px;border:1px solid var(--border2);border-radius:10px}.icon-btn{min-width:40px;color:var(--text2)}
+.add-btn,.seed-btn{border:0;background:none;color:var(--info);font-size:16px;font-weight:600;min-height:44px}.bldg-ctrl-btn{font-size:14px;min-height:40px;border:1px solid var(--border2)}.bldg-ctrl-note{font-size:14px;font-style:normal}
+.se-btn,.shoot-btn,.go{background:var(--info);color:var(--on);border-radius:10px;font-size:16px;min-height:48px;padding:13px}.qr-btn{color:var(--info);border:1px solid var(--border2);border-radius:10px;font-size:16px;min-height:48px}
+.delete-listing-btn{border:1px solid var(--danger);border-radius:10px;font-size:16px;min-height:48px}.save-state{font-size:14px}
+.ref-sec{border:0;padding-top:16px}.ref-sec-h{font-size:19px;font-weight:700;text-transform:none;letter-spacing:-.01em;color:var(--text)}.ref-acc-head{font-size:16px;font-weight:400;min-height:48px}.ref-row{font-size:15px}.ref-note{font-size:14px;color:var(--text2)}
+.shoot{border-bottom:1px solid var(--border)}.shoot-state{font-size:14px}.shoot-msg{font-size:15px}.empty{font-size:16px}
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:520px;display:flex;background:var(--bg);border-top:1px solid var(--border);z-index:20;padding-bottom:env(safe-area-inset-bottom,0px)}
+.nav button{flex:1;min-height:56px;border:0;background:none;color:var(--text2);font-size:14px;cursor:pointer}.nav button.on{color:var(--info);font-weight:650}
+.ask{padding:8px 16px}.ask textarea{width:100%;min-height:104px;border:0;border-radius:12px;background:var(--bg2);color:var(--text);font-size:18px;line-height:1.4;padding:14px;resize:none}.ask textarea:focus{outline:2px solid var(--info)}
+.go{width:100%;border:0;font-weight:650;cursor:pointer;margin-top:8px}.go:disabled{opacity:.45}.qa{padding:20px 0;border-bottom:1px solid var(--border)}.qa .q{color:var(--text2)}.qa .an{font-size:26px;font-weight:700;letter-spacing:-.02em;line-height:1.2;margin:4px 0;overflow-wrap:anywhere}.qa .an.t{font-size:18px;letter-spacing:0;line-height:1.35}.qa .sr{font-size:14px;color:var(--text2)}
+.deal{padding:14px 16px;border-bottom:1px solid var(--border)}.deal b{display:block}.deal span{color:var(--text2);font-size:15px}
+:focus-visible{outline:2px solid var(--info);outline-offset:2px}
+.sample{padding:8px 16px;font-size:14px;color:var(--text2);background:var(--bg2);text-align:center}
+.sync-banner{font-size:14px;line-height:1.4;padding:10px 16px}.sync-banner.info{background:var(--infobg);color:var(--text);border-color:var(--border)}
+</style>
 </head>
 <body>
 <div id="root"><div class="loading">Loading…</div></div>
 
+<script src="vendor.js"></script>
 <script>
 const {
   useState,
@@ -202,17 +250,18 @@ const {
   useRef,
   useCallback
 } = React;
-const STORAGE_KEY = 'showing_assistant_v1';
+const h = React.createElement;
 const SUPABASE_URL = 'https://dlemsbbvsftxdchdsztt.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_OOvTsDO48LGHDm8h9dOv9Q_xienRnIs';
-const ROW_ID = 'main';
 // Only real StreetEasy pages may become a link; anything else (e.g. javascript:) is never put in an href.
 const streetEasyUrl = u => /^https:\/\/([a-z0-9-]+\.)*streeteasy\.com\//i.test(String(u || '').trim()) ? String(u).trim() : null;
 // Elliman listing QR (2026-12-08): a print-ready PNG of a QR code for the listing's elliman.com page.
 // elliman.com/listing/x/<id> redirects to the listing's full URL, so the code never goes stale if Elliman renames the slug.
 const ellimanUrl = id => /^[0-9]+$/.test(String(id || '').trim()) ? 'https://www.elliman.com/listing/x/' + String(id).trim() : null;
-function downloadEllimanQR(id, name) {
+let qrLoad = null;
+async function downloadEllimanQR(id, name) {
   const url = ellimanUrl(id);
+  if (typeof qrcode !== 'function') await (qrLoad = qrLoad || new Promise(ok => { const s = document.createElement('script'); s.src = 'qr.js'; s.onload = ok; s.onerror = () => { qrLoad = null; ok(); }; document.head.appendChild(s); }));
   if (!url || typeof qrcode !== 'function') return alert('QR code unavailable for this listing.');
   const qr = qrcode(0, 'M'); qr.addData(url); qr.make();
   const n = qr.getModuleCount(), quiet = 4, scale = Math.max(1, Math.floor(2000 / (n + 2 * quiet)));
@@ -229,64 +278,177 @@ function downloadEllimanQR(id, name) {
     setTimeout(() => URL.revokeObjectURL(a.href), 2000);
   }, 'image/png');
 }
-const sb = window.supabase && SUPABASE_URL ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
-let lastSyncError = null;
-function withTimeout(promise, ms, label) {
-  return Promise.race([promise, new Promise((_, reject) => setTimeout(() => reject(new Error('Timeout: ' + label + ' took > ' + ms + 'ms')), ms))]);
+// ---- Saving and syncing -------------------------------------------------------------------------------------------
+// S.base is what the server last told us, S.data is what is on screen; the difference is what still needs saving.
+// Both live on this device, so the app opens instantly and edits made offline are sent later. Only changed fields are
+// sent (crm-automation/supabase-listing-saves.sql); if someone else changed the same field first, theirs is kept and we say so.
+const CACHE_KEY = 'showing_assistant_v2';
+const AUTH_KEY = 'sb-dlemsbbvsftxdchdsztt-auth-token';
+const KINDS = ['listings', 'buildings'];
+const hasToken = () => { try { return !!localStorage.getItem(AUTH_KEY); } catch (e) { return false; } };
+const auth = new AuthClient({ url: SUPABASE_URL + '/auth/v1', headers: { apikey: SUPABASE_KEY }, storageKey: AUTH_KEY, autoRefreshToken: true, persistSession: true, detectSessionInUrl: true });
+async function api(path, body) {
+  try {
+    const { data } = await auth.getSession();
+    if (!data.session) return { data: null, error: { message: 'offline' } };
+    const r = await fetch(SUPABASE_URL + '/rest/v1/' + path, { method: body ? 'POST' : 'GET', signal: AbortSignal.timeout(12000), headers: { apikey: SUPABASE_KEY, Authorization: 'Bearer ' + data.session.access_token, 'Content-Type': 'application/json' }, body: body && JSON.stringify(body) });
+    const j = await r.json().catch(() => null);
+    return r.ok ? { data: j, error: null } : { data: null, error: j || { message: 'Error ' + r.status } };
+  } catch (e) { return { data: null, error: { message: String(e && e.message || e) } }; }
 }
-const store = {
-  async get() {
-    if (sb) {
-      try {
-        const {
-          data,
-          error
-        } = await withTimeout(sb.from('app_state').select('data').eq('id', ROW_ID).single(), 8000, 'load');
-        if (error) throw error;
-        if (data) {
-          try {
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(data.data));
-          } catch (e) {}
-          lastSyncError = null;
-          return JSON.stringify(data.data);
-        }
-      } catch (e) {
-        lastSyncError = 'Sync (load): ' + (e.message || e);
-        console.warn('Supabase load failed, using local cache:', e);
-      }
-    } else {
-      lastSyncError = 'Supabase library not loaded';
-    }
-    return localStorage.getItem(STORAGE_KEY);
-  },
-  async set(val) {
-    let okLocal = false;
-    try {
-      localStorage.setItem(STORAGE_KEY, val);
-      okLocal = true;
-    } catch (e) {}
-    if (sb) {
-      try {
-        const {
-          data,
-          error
-        } = await withTimeout(sb.from('app_state').update({
-          data: JSON.parse(val),
-          updated_at: new Date().toISOString()
-        }).eq('id', ROW_ID).select('id'), 8000, 'save');
-        if (error) throw error;
-        // RLS hides the row instead of erroring, so zero rows back means nothing was saved
-        if (!data || !data.length) throw new Error('not allowed to save');
-        lastSyncError = null;
-        return true;
-      } catch (e) {
-        lastSyncError = 'Sync (save): ' + (e.message || e);
-        console.warn('Supabase save failed, saved locally only:', e);
+const sb = { auth, rpc: (name, args) => api('rpc/' + name, args || {}) };
+const isObj = x => x && typeof x === 'object';
+function eq(a, b) {
+  if (a === b) return true;
+  if (!isObj(a) || !isObj(b) || Array.isArray(a) !== Array.isArray(b)) return false;
+  const ka = Object.keys(a).filter(k => a[k] !== undefined), kb = Object.keys(b).filter(k => b[k] !== undefined);
+  return ka.length === kb.length && ka.every(k => eq(a[k], b[k]));
+}
+// Worked out by the app rather than typed, so never a conflict.
+const DERIVED = ['building_type', 'closed_at', 'created_at'];
+function diffState(from, to) {
+  const ops = [];
+  const step = (p, a, b, k) => { if (!eq(a, b)) ops.push({ p, o: a === undefined ? null : a, ...(b === undefined ? {} : { v: b }), ...(DERIVED.includes(k) ? { f: true } : {}) }); };
+  for (const kind of KINDS) {
+    const A = from[kind], B = to[kind];
+    for (const id of new Set([...Object.keys(A), ...Object.keys(B)])) {
+      const a = A[id], b = B[id];
+      if (a === b) continue;
+      if (!b) ops.push({ p: [kind, id] });
+      else if (!a) ops.push({ p: [kind, id], v: b });
+      else for (const k of new Set([...Object.keys(a), ...Object.keys(b)])) {
+        if (k !== 'fields') step([kind, id, k], a[k], b[k], k);
+        else for (const f of new Set([...Object.keys(a.fields || {}), ...Object.keys(b.fields || {})])) step([kind, id, 'fields', f], (a.fields || {})[f], (b.fields || {})[f], f);
       }
     }
-    return okLocal;
   }
-};
+  return ops;
+}
+function applyOps(state, ops) {
+  const out = { listings: { ...state.listings }, buildings: { ...state.buildings } };
+  for (const { p, v } of ops) {
+    const all = out[p[0]], id = p[1];
+    if (p.length === 2) { if (v === undefined) delete all[id]; else all[id] = v; continue; }
+    if (!all[id]) continue;
+    const e = all[id] = { ...all[id] };
+    const t = p.length === 4 ? (e.fields = { ...e.fields }) : e, k = p[p.length - 1];
+    if (v === undefined) delete t[k]; else t[k] = v;
+  }
+  return out;
+}
+function applyDelta(base, d) {
+  if (d.full) return { listings: d.listings, buildings: d.buildings };
+  const out = { listings: { ...base.listings, ...d.listings }, buildings: { ...base.buildings, ...d.buildings } };
+  (d.gone || []).forEach(([kind, id]) => delete out[kind][id]);
+  return out;
+}
+// Two people adding notes to one listing: keep both.
+function mergeNotes(base, mine, theirs) {
+  const by = l => new Map((l || []).map(n => [n.id, n])), B = by(base), T = by(theirs), M = by(mine);
+  const out = (theirs || []).filter(n => !(B.has(n.id) && !M.has(n.id) && eq(n, B.get(n.id))))
+    .map(n => M.has(n.id) && B.has(n.id) && eq(n, B.get(n.id)) ? M.get(n.id) : n);
+  (mine || []).forEach(n => {
+    if (!T.has(n.id)) { if (!B.has(n.id) || !eq(n, B.get(n.id))) out.push(n); }
+    else if (!eq(n, T.get(n.id)) && !(B.has(n.id) && (eq(n, B.get(n.id)) || eq(T.get(n.id), B.get(n.id))))) out.push({ id: uid(), text: n.text });
+  });
+  return out;
+}
+const S = { rev: 0, base: null, data: null, tried: {}, at: 0, err: null, label: '', lost: [], denied: false, fresh: false };
+const watchers = new Set();
+const redraw = () => watchers.forEach(f => f());
+const pendingOps = () => S.base && S.data ? diffState(S.base, S.data) : [];
+function keep() {
+  if (!S.base || S.denied) return;
+  try { localStorage.setItem(CACHE_KEY, JSON.stringify({ rev: S.rev, base: S.base, data: S.data === S.base ? null : S.data, tried: S.tried, at: S.at })); } catch (e) {}
+}
+function forget() {
+  S.base = S.data = null; S.rev = 0; S.tried = {};
+  try { [CACHE_KEY, 'showing_assistant_v1', 'showing_assistant_photos'].forEach(k => localStorage.removeItem(k)); } catch (e) {}
+}
+(function openSaved() {
+  try {
+    localStorage.removeItem('showing_assistant_v1');
+    const c = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null');
+    if (c && c.base && hasToken()) Object.assign(S, { rev: c.rev, base: c.base, data: c.data || c.base, tried: c.tried || {}, at: c.at });
+  } catch (e) {}
+})();
+let running = null, again = false, saveTimer = null;
+function sync() {
+  if (running) { again = true; return running; }
+  running = syncOnce().finally(() => { running = null; if (again) { again = false; sync(); } });
+  return running;
+}
+async function syncOnce() {
+  if (S.denied || !hasToken()) return;
+  const sent = S.data, ops = pendingOps(), base = S.base, key = p => p.join('\n');
+  // A save whose answer never arrived may have worked, so its value is also one we may replace.
+  const out = ops.map(o => o.p.length === 2 ? o : { ...o, o: [o.o, ...(S.tried[key(o.p)] || [])] });
+  ops.forEach(o => { if (o.p.length > 2) { const t = S.tried[key(o.p)] = S.tried[key(o.p)] || []; if (!t.some(x => eq(x, o.v === undefined ? null : o.v))) t.push(o.v === undefined ? null : o.v); } });
+  if (ops.length) keep();
+  const since = S.fresh && S.base ? S.rev : 0;   // the first check after opening fetches everything
+  const { data: d, error } = ops.length ? await sb.rpc('save_listing_changes', { p_since: since, p_ops: out }) : await sb.rpc('listing_changes', { p_since: since });
+  if (error || !d) {
+    if (error && error.code === '42501') { forget(); S.denied = true; }
+    S.err = error ? error.message : 'no answer';
+    if (ops.length) S.label = 'Not saved yet. Will keep trying.';
+    return redraw();
+  }
+  S.err = null; S.at = Date.now(); S.rev = d.rev; S.fresh = true; S.tried = {};
+  const changed = d.full || d.listings || d.buildings;
+  if (changed || ops.length) {
+    const now = S.data, late = sent ? diffState(sent, now) : [];
+    let next = migrate(applyDelta(base, d));
+    const redo = [];
+    for (const c of d.conflicts || []) {
+      const { p, v } = out[c.i], entry = now && now[p[0]][p[1]];
+      if (p.length > 2 && !c.gone) next = applyOps(next, [{ p, ...(c.cur === null ? {} : { v: c.cur }) }]);
+      if (p[2] === 'notes' && !c.gone && entry) redo.push({ p, v: mergeNotes((base.listings[p[1]] || {}).notes, entry.notes, c.cur) });
+      else S.lost.push({ what: fieldLabel(p), where: entry ? displayName(entry, now.buildings[entry.buildingId]) || entry.name || '' : '', yours: typeof v === 'string' ? v : '', gone: c.gone });
+    }
+    S.base = next;
+    const mine = [...late.filter(o => !redo.some(r => eq(r.p, o.p))), ...redo];
+    const data = mine.length ? applyOps(next, mine) : next;
+    S.data = data;
+    if (redo.length) again = true;
+  }
+  if (!pendingOps().length) { S.data = S.base; if (ops.length) { S.label = 'Saved'; setTimeout(() => { if (S.label === 'Saved') { S.label = ''; redraw(); } }, 1500); } }
+  else again = true;
+  keep(); redraw();
+}
+// Applies only what this edit changed relative to what was on screen, so two edits in the same instant both count.
+function saveEdit(next, seen) {
+  S.data = applyOps(S.data, diffState(seen, next)); S.label = 'Saving…';
+  clearTimeout(saveTimer); saveTimer = setTimeout(sync, 500);
+  redraw();
+}
+const fieldLabel = p => { const k = p[p.length - 1], f = [...LISTING_FIELDS, ...BUILDING_FIELDS, ...DEAL_FIELDS].find(x => x.key === k); return p.length === 2 ? 'This entry' : f ? f.label : k.replace(/_/g, ' ').replace(/^./, c => c.toUpperCase()); };
+const ago = t => { const m = Math.round((Date.now() - t) / 6e4); return !t ? '' : m < 1 ? 'just now' : m < 60 ? m + ' min ago' : m < 1440 ? Math.round(m / 60) + ' hr ago' : Math.round(m / 1440) + ' days ago'; };
+function useListings() {
+  const [, tick] = useState(0);
+  useEffect(() => {
+    const f = () => tick(n => n + 1);
+    const look = () => { if (document.hidden) { keep(); if (S.label === 'Saving…') { clearTimeout(saveTimer); sync(); } } else sync(); };
+    watchers.add(f); sync();
+    const iv = setInterval(() => { if (!document.hidden) sync(); }, 20000);
+    document.addEventListener('visibilitychange', look); window.addEventListener('online', look); window.addEventListener('pagehide', keep);
+    return () => { watchers.delete(f); clearInterval(iv); document.removeEventListener('visibilitychange', look); window.removeEventListener('online', look); window.removeEventListener('pagehide', keep); };
+  }, []);
+  return S;
+}
+// New version downloaded in the background by sw.js.
+let newVersion = false;
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js').catch(() => {});
+  navigator.serviceWorker.addEventListener('message', e => { if (e.data === 'new-version') { newVersion = true; redraw(); } });
+}
+function Notices() {
+  const n = pendingOps().length;
+  return h(React.Fragment, null,
+    newVersion && h('div', { className: 'sync-banner info', role: 'button', onClick: async () => { keep(); if (n) await sync(); location.reload(); } }, 'A new version is ready. Tap to reload.'),
+    S.err && h('div', { className: 'sync-banner', role: 'button', onClick: sync }, 'Can’t refresh. ' + (S.at ? 'Last updated ' + ago(S.at) + '. ' : '') + (n ? 'Your changes are kept on this device and will be sent. ' : '') + 'Tap to retry.'),
+    S.lost.map((x, i) => h('div', { className: 'sync-banner', role: 'button', key: i, onClick: () => { S.lost.splice(i, 1); redraw(); } },
+      (x.where ? x.where + ': ' : '') + (x.gone ? 'this was deleted by someone else.' : x.what + ' was changed by someone else first, so theirs was kept.') + (x.yours ? ' Yours was “' + x.yours + '”.' : '') + ' Tap to dismiss.')));
+}
 const STATUS_LABELS = {
   coming_soon: 'Coming soon',
   active: 'Active',
@@ -422,78 +584,6 @@ const BUILDING_FIELDS = [{
   placeholder: '(212) 555-0171',
   format: 'phone'
 }];
-const SEED = {
-  buildings: {
-    '15-hudson-yards': {
-      id: '15-hudson-yards',
-      name: '15 Hudson Yards',
-      area: 'West Chelsea',
-      fields: {
-        year_built: '2019',
-        num_units: '285',
-        pets: 'Yes, 2 max',
-        pied: 'Allowed',
-        flip_tax: '2% paid by buyer'
-      },
-      amenities: [{
-        name: 'Pool & spa',
-        fee: ''
-      }, {
-        name: 'Fitness center',
-        fee: 'Included'
-      }, {
-        name: 'Private dining',
-        fee: '$150/event'
-      }],
-      customFields: []
-    }
-  },
-  listings: {
-    '31259530': {
-      id: '31259530',
-      buildingId: '15-hudson-yards',
-      address: '',
-      unit: 'Apt 71A',
-      status: 'active',
-      fields: {
-        price: '$7,995,000',
-        monthly_amount: '$5,840 / mo',
-        ret: '$3,210 / mo',
-        sqft: '2,407',
-        beds: '3',
-        baths: '3.5',
-        wd: 'Yes (in unit)',
-        ac: 'Central air',
-        purchased: '2019',
-        renovated: '2023 — floors refinished'
-      },
-      notes: [{
-        id: 'n1',
-        text: 'W/D area was previously a powder room — restorable to half bath.'
-      }],
-      customFields: []
-    },
-    '16193123': {
-      id: '16193123',
-      buildingId: '15-hudson-yards',
-      address: '',
-      unit: 'Apt 39D',
-      status: 'active',
-      fields: {
-        price: '$3,295,000',
-        monthly_amount: '$2,910 / mo',
-        ret: '$1,640 / mo',
-        sqft: '1,555',
-        beds: '2',
-        baths: '2.5',
-        wd: 'Yes (in unit)',
-        ac: 'Central air'
-      },
-      notes: [],
-      customFields: []
-    }
-  }
-};
 function uid() {
   return Math.random().toString(36).slice(2, 9);
 }
@@ -602,18 +692,18 @@ function ConfirmModal({
   onConfirm,
   onCancel
 }) {
-  return /*#__PURE__*/React.createElement("div", {
+  return h("div", {
     className: "modal-overlay",
     onClick: onCancel
-  }, /*#__PURE__*/React.createElement("div", {
+  }, h("div", {
     className: "modal",
     onClick: e => e.stopPropagation()
-  }, /*#__PURE__*/React.createElement("h4", null, title), /*#__PURE__*/React.createElement("p", null, message), /*#__PURE__*/React.createElement("div", {
+  }, h("h4", null, title), h("p", null, message), h("div", {
     className: "modal-btns"
-  }, /*#__PURE__*/React.createElement("button", {
+  }, h("button", {
     className: "modal-cancel",
     onClick: onCancel
-  }, "Cancel"), /*#__PURE__*/React.createElement("button", {
+  }, "Cancel"), h("button", {
     className: "modal-delete",
     onClick: onConfirm
   }, "Delete"))));
@@ -628,24 +718,24 @@ function BuildingPicker({
   const ql = q.trim().toLowerCase();
   const filtered = ql ? list.filter(b => (b.name || '').toLowerCase().includes(ql) || (b.area || '').toLowerCase().includes(ql)) : list;
   filtered.sort((a, b) => (a.name || '').localeCompare(b.name || ''));
-  return /*#__PURE__*/React.createElement("div", {
+  return h("div", {
     className: "bldg-picker"
-  }, /*#__PURE__*/React.createElement("input", {
+  }, h("input", {
     className: "bldg-picker-input",
     placeholder: "Search buildings…",
     value: q,
     onChange: e => setQ(e.target.value)
-  }), /*#__PURE__*/React.createElement("div", {
+  }), h("div", {
     className: "bldg-picker-list"
-  }, filtered.length === 0 && q && /*#__PURE__*/React.createElement("div", {
+  }, filtered.length === 0 && q && h("div", {
     className: "bldg-picker-empty"
-  }, "No matches for \"", q, "\""), filtered.map(b => /*#__PURE__*/React.createElement("button", {
+  }, "No matches for \"", q, "\""), filtered.map(b => h("button", {
     key: b.id,
     className: "bldg-picker-item",
     onClick: () => onPick(b.id)
-  }, /*#__PURE__*/React.createElement("span", null, b.name || 'Untitled'), b.area && /*#__PURE__*/React.createElement("span", {
+  }, h("span", null, b.name || 'Untitled'), b.area && h("span", {
     className: "bldg-picker-area"
-  }, b.area))), /*#__PURE__*/React.createElement("button", {
+  }, b.area))), h("button", {
     className: "bldg-picker-item bldg-picker-create",
     onClick: () => onCreate(q.trim())
   }, "+ Create new building", q ? ' "' + q + '"' : '')));
@@ -703,28 +793,28 @@ function SignIn() {
     setBusy(false);
     if (error) setErr(/expired|invalid/i.test(error.message) ? 'That code is wrong or has expired.' : error.message);
   };
-  if (!sent) return /*#__PURE__*/React.createElement("form", {
+  if (!sent) return h("form", {
     className: "signin",
     onSubmit: sendCode
-  }, /*#__PURE__*/React.createElement("h2", null, "Showing assistant"), /*#__PURE__*/React.createElement("p", null, "Enter your work email and we’ll send you a 6-digit code. You only need to do this once on each device."), err && /*#__PURE__*/React.createElement("div", {
+  }, h("h2", null, "Showing assistant"), h("p", null, "Enter your work email and we’ll send you a 6-digit code. You only need to do this once on each device."), err && h("div", {
     className: "signin-err"
-  }, err), /*#__PURE__*/React.createElement("input", {
+  }, err), h("input", {
     type: "email",
     autoComplete: "email",
     placeholder: "you@elliman.com",
     value: email,
     onChange: e => setEmail(e.target.value),
     autoFocus: true
-  }), /*#__PURE__*/React.createElement("button", {
+  }), h("button", {
     className: "signin-btn",
     disabled: busy || !email.trim()
   }, busy ? 'Sending…' : 'Send code'));
-  return /*#__PURE__*/React.createElement("form", {
+  return h("form", {
     className: "signin",
     onSubmit: verify
-  }, /*#__PURE__*/React.createElement("h2", null, "Check your email"), /*#__PURE__*/React.createElement("p", null, "We sent a 6-digit code to ", email, "."), err && /*#__PURE__*/React.createElement("div", {
+  }, h("h2", null, "Check your email"), h("p", null, "We sent a 6-digit code to ", email, "."), err && h("div", {
     className: "signin-err"
-  }, err), /*#__PURE__*/React.createElement("input", {
+  }, err), h("input", {
     className: "code",
     inputMode: "numeric",
     autoComplete: "one-time-code",
@@ -733,10 +823,10 @@ function SignIn() {
     value: code,
     onChange: e => setCode(e.target.value.replace(/\D/g, '')),
     autoFocus: true
-  }), /*#__PURE__*/React.createElement("button", {
+  }), h("button", {
     className: "signin-btn",
     disabled: busy || code.length !== 6
-  }, busy ? 'Checking…' : 'Verify'), /*#__PURE__*/React.createElement("button", {
+  }, busy ? 'Checking…' : 'Verify'), h("button", {
     type: "button",
     className: "signin-link",
     onClick: () => {
@@ -747,35 +837,26 @@ function SignIn() {
   }, "Use a different email or resend"));
 }
 async function signOut() {
-  if (!window.confirm('Sign out on this device? You’ll need a new email code to get back in.')) return;
-  try {
-    localStorage.removeItem(STORAGE_KEY);
-    localStorage.removeItem('showing_assistant_photos');
-  } catch (e) {}
-  await sb.auth.signOut();
+  const n = pendingOps().length;
+  if (!window.confirm('Sign out on this device? ' + (n ? 'You have changes that haven’t been saved yet, and they will be lost. ' : '') + 'You’ll need a new email code to get back in.')) return;
+  forget();
+  await sb.auth.signOut({ scope: 'local' }).catch(() => {});
+  try { localStorage.removeItem(AUTH_KEY); } catch (e) {}
+  forget();
   window.location.reload();
 }
 // Shows the sign-in screen until this device has a session; the app (and its data) loads only after.
 function Root() {
-  const [session, setSession] = useState(undefined);
+  // A stored sign-in is enough to show the saved listings right away, even with no signal; the server still checks every request.
+  const [session, setSession] = useState(hasToken());
   useEffect(() => {
-    if (!sb) return;
-    sb.auth.getSession().then(({
-      data
-    }) => setSession(data.session));
-    const {
-      data: sub
-    } = sb.auth.onAuthStateChange((_event, s) => setSession(s));
+    const { data: sub } = sb.auth.onAuthStateChange((event, s) => {
+      if (event === 'SIGNED_OUT') forget();
+      setSession(!!s || hasToken());
+    });
     return () => sub.subscription.unsubscribe();
   }, []);
-  if (!sb) return /*#__PURE__*/React.createElement("div", {
-    className: "empty"
-  }, "Couldn’t load the sync library. Check your connection and reload.");
-  if (session === undefined) return /*#__PURE__*/React.createElement("div", {
-    className: "loading"
-  }, "Loading…");
-  if (!session) return /*#__PURE__*/React.createElement(SignIn, null);
-  return /*#__PURE__*/React.createElement(App, null);
+  return session ? h(App, null) : h(SignIn, null);
 }
 // Photos tab: shoots the Mac has found and is asking about (~/Applications/photo-pipeline). Only photo owners
 // see the tab, and the database returns nothing to anyone else (crm-automation/supabase-photos.sql).
@@ -786,7 +867,7 @@ function Photos() {
   const [busy, setBusy] = useState(null);
   const [showOld, setShowOld] = useState(false);
   const load = useCallback(async () => {
-    const { data, error } = await sb.from('photo_shoots').select('id,name,state,message,button,code,approved_code,updated_at').order('updated_at', { ascending: false }).limit(60);
+    const { data, error } = await api('photo_shoots?select=id,name,state,message,button,code,approved_code,updated_at&order=updated_at.desc&limit=60');
     if (error) return setErr('Couldn’t load your shoots. Trying again shortly.');
     setErr('');
     setRows(data);
@@ -842,7 +923,8 @@ function usePhotoOwner() {
   return owner;
 }
 function App() {
-  const [data, setData] = useState(null);
+  const { data, label: saveLabel, err, denied } = useListings();
+  const persist = next => saveEdit(next, data);
   const photoOwner = usePhotoOwner();
   const [pickedTab, setTab] = useState(() => window.location.hash === '#photos' ? 'photos' : 'active');
   const tab = pickedTab === 'photos' && !photoOwner ? 'active' : pickedTab;
@@ -857,61 +939,17 @@ function App() {
   const [sortBy, setSortBy] = useState('price');
   const [openId, setOpenId] = useState(null);
   const [openEditing, setOpenEditing] = useState(false);
-  const [saveLabel, setSaveLabel] = useState('');
-  const saveTimer = useRef(null);
-  useEffect(() => {
-    (async () => {
-      let raw = await store.get();
-      let d;
-      if (raw) {
-        try {
-          d = JSON.parse(raw);
-        } catch (e) {
-          d = null;
-        }
-      }
-      if (!d) {
-        d = JSON.parse(JSON.stringify(SEED));
-        // only seed the shared row when it was really read and empty, never after a failed or timed-out load
-        if (!lastSyncError) await store.set(JSON.stringify(d));
-      }
-      setData(migrate(d));
-    })();
-  }, []);
-  const dirtyUntil = useRef(0);
-  const persist = useCallback(next => {
-    setData(next);
-    dirtyUntil.current = Date.now() + 4000;
-    setSaveLabel('Saving…');
-    if (saveTimer.current) clearTimeout(saveTimer.current);
-    saveTimer.current = setTimeout(async () => {
-      const ok = await store.set(JSON.stringify(next));
-      dirtyUntil.current = Date.now() + 2000;
-      setSaveLabel(ok ? 'Saved' : 'Save failed');
-      setTimeout(() => setSaveLabel(''), 1500);
-    }, 500);
-  }, []);
-  useEffect(() => {
-    const iv = setInterval(async () => {
-      if (Date.now() < dirtyUntil.current) return;
-      const raw = await store.get();
-      if (!raw) return;
-      try {
-        const fresh = JSON.parse(raw);
-        setData(prev => {
-          if (!prev) return migrate(fresh);
-          if (JSON.stringify(prev) === JSON.stringify(fresh)) return prev;
-          return migrate(fresh);
-        });
-      } catch (e) {}
-    }, 20000);
-    return () => clearInterval(iv);
-  }, []);
-  if (!data) return /*#__PURE__*/React.createElement("div", {
+  const listY = useRef(0);
+  React.useLayoutEffect(() => { window.scrollTo(0, openId ? 0 : listY.current); }, [openId]);
+  if (denied) return h('div', { className: 'empty' }, 'This account isn’t on the team list.', h('br'), h('button', { className: 'add-btn', onClick: signOut }, 'Sign out'));
+  if (!data && err) return h('div', { className: 'empty' }, 'Can’t reach the listings. Check your connection.', h('br'), h('button', { className: 'add-btn', onClick: sync }, 'Try again'), h('button', { className: 'add-btn', onClick: signOut }, 'Sign out'));
+  if (!data) return h("div", {
     className: "loading"
   }, "Loading…");
+  const nav = photoOwner && h('nav', { className: 'nav' }, [['active', 'Listings'], ['photos', 'Photos']].map(([k, label]) => h('button', { key: k, className: (tab === 'closed' ? 'active' : tab) === k ? 'on' : '', onClick: () => { setOpenId(null); setOpenEditing(false); setTab(x => k === 'active' && x === 'closed' ? x : k); window.scrollTo(0, 0); } }, label)));
   if (openId && data.listings[openId]) {
-    return /*#__PURE__*/React.createElement(Detail, {
+    return h(React.Fragment, null, nav, h(Notices, null), h(Detail, {
+      key: openId,
       listing: data.listings[openId],
       building: data.buildings[data.listings[openId].buildingId],
       onBack: () => {
@@ -934,7 +972,7 @@ function App() {
         setOpenId(null);
         setOpenEditing(false);
       }
-    });
+    }));
   }
   const inTab = Object.values(data.listings).filter(l => tab !== 'closed' ? !CLOSED_STATUSES.includes(l.status) : CLOSED_STATUSES.includes(l.status));
   const filtered = inTab.filter(l => {
@@ -970,76 +1008,62 @@ function App() {
   });
   const activeCount = Object.values(data.listings).filter(l => !CLOSED_STATUSES.includes(l.status)).length;
   const closedCount = Object.values(data.listings).filter(l => CLOSED_STATUSES.includes(l.status)).length;
-  const topbar = /*#__PURE__*/React.createElement("div", {
+  const topbar = h("div", {
     className: "topbar"
-  }, /*#__PURE__*/React.createElement("div", {
+  }, h("div", {
     className: "topbar-head"
-  }, /*#__PURE__*/React.createElement("h2", {
+  }, h("h2", {
     className: "topbar-title"
-  }, "Showing assistant"), /*#__PURE__*/React.createElement("button", {
+  }, "Showing assistant"), h("button", {
     className: "signout-btn",
     onClick: signOut
-  }, "Sign out")), /*#__PURE__*/React.createElement("div", {
+  }, "Sign out")), h("div", {
     className: "seg"
-  }, /*#__PURE__*/React.createElement("button", {
+  }, h("button", {
     className: tab === 'active' ? 'on' : '',
     onClick: () => setTab('active')
-  }, "Current (", activeCount, ")"), /*#__PURE__*/React.createElement("button", {
+  }, "Current (", activeCount, ")"), h("button", {
     className: tab === 'closed' ? 'on' : '',
     onClick: () => setTab('closed')
-  }, "Closed (", closedCount, ")"), photoOwner && React.createElement("button", {
-    className: tab === 'photos' ? 'on' : '',
-    onClick: () => setTab('photos')
-  }, "Photos")));
-  if (tab === 'photos' && photoOwner) return React.createElement('div', null, topbar, React.createElement(Photos, null));
-  return /*#__PURE__*/React.createElement("div", null, lastSyncError && /*#__PURE__*/React.createElement("div", {
-    className: "sync-banner",
-    onClick: () => {
-      window.location.reload();
-    }
-  }, "⚠ Working offline — ", lastSyncError, ". Tap to retry."), topbar, /*#__PURE__*/React.createElement("div", {
+  }, "Closed (", closedCount, ")")));
+  const head = x => h('div', { className: 'topbar' }, h('h2', { className: 'topbar-title' }, x));
+  if (tab === 'photos') return h('div', null, nav, h(Notices, null), head('Photos'), h(Photos, null));
+  return h("div", null, nav, h(Notices, null), topbar, h("div", {
     className: "search"
-  }, /*#__PURE__*/React.createElement("input", {
+  }, h("input", {
     placeholder: "Search address or building…",
     value: search,
     onChange: e => setSearch(e.target.value)
-  })), /*#__PURE__*/React.createElement("div", {
-    className: "sort-row"
-  }, /*#__PURE__*/React.createElement("span", {
-    className: "sort-label"
-  }, "Sort:"), [['price', 'Price'], ['address', 'Address'], ['newest', 'Newest']].map(([k, label]) => /*#__PURE__*/React.createElement("button", {
-    key: k,
-    className: 'sort-chip ' + (sortBy === k ? 'on' : ''),
-    onClick: () => setSortBy(k)
-  }, label))), /*#__PURE__*/React.createElement("div", {
+  }), h("select", { className: "sort", "aria-label": "Sort by", value: sortBy, onChange: e => setSortBy(e.target.value) }, [['price', 'Price'], ['address', 'Address'], ['newest', 'Newest']].map(([k, label]) => h("option", { key: k, value: k }, label)))), h("div", {
     className: "chips"
-  }, (tab === 'active' ? ['all', 'coming_soon', 'active', 'contract_out', 'contract'] : ['all', 'sold', 'archived']).map(f => /*#__PURE__*/React.createElement("button", {
+  }, (tab === 'active' ? ['all', 'coming_soon', 'active', 'contract_out', 'contract'] : ['all', 'sold', 'archived']).map(f => h("button", {
     key: f,
     className: 'chip ' + ((tab === 'active' ? filter : closedFilter) === f ? 'on' : ''),
     onClick: () => tab === 'active' ? setFilter(f) : setClosedFilter(f)
-  }, f === 'all' ? 'All' : STATUS_LABELS[f]))), filtered.length === 0 ? /*#__PURE__*/React.createElement("div", {
+  }, f === 'all' ? 'All' : STATUS_LABELS[f]))), filtered.length === 0 ? h("div", {
     className: "empty"
-  }, "No listings here yet.", /*#__PURE__*/React.createElement("br", null), "Add one with the button below.") : filtered.map(l => {
+  }, "No listings here yet.", h("br", null), "Add one with the button below.") : filtered.map(l => {
     const b = data.buildings[l.buildingId];
-    return /*#__PURE__*/React.createElement("div", {
+    return h("div", {
       key: l.id,
       className: "row",
       onClick: () => {
+        listY.current = window.scrollY;
         setOpenEditing(false);
         setOpenId(l.id);
       }
-    }, /*#__PURE__*/React.createElement("div", {
+    }, h("div", {
       className: "row-top"
-    }, /*#__PURE__*/React.createElement("div", {
+    }, h("div", {
       className: "row-addr"
-    }, displayName(l, b)), /*#__PURE__*/React.createElement("div", {
+    }, displayName(l, b)), h("div", {
       className: "row-price"
-    }, l.fields.price || '—')), /*#__PURE__*/React.createElement("div", {
+    }, l.fields.price || '—')), h("div", {
       className: "row-meta"
-    }, [l.fields.beds && l.fields.beds + ' BR', l.fields.baths && l.fields.baths + ' BA', l.fields.sqft && l.fields.sqft + ' sf'].filter(Boolean).join(' · ') || b && b.name || '', /*#__PURE__*/React.createElement("span", {
+    }, [l.fields.beds && l.fields.beds + ' BR', l.fields.baths && l.fields.baths + ' BA', l.fields.sqft && l.fields.sqft + ' sf'].filter(Boolean).join(' · ') || b && b.name || '', h("span", {
       className: 'badge b-' + l.status
     }, STATUS_LABELS[l.status])));
-  }), /*#__PURE__*/React.createElement("button", {
+  }), h("button", {
     className: "seed-btn",
     onClick: () => {
       const id = 'new_' + uid();
@@ -1063,7 +1087,7 @@ function App() {
       setOpenEditing(true);
       setOpenId(id);
     }
-  }, "+ Add listing manually"), /*#__PURE__*/React.createElement(TaxReference, null), /*#__PURE__*/React.createElement("div", {
+  }, "+ Add listing manually"), h(TaxReference, null), h("div", {
     className: "save-state"
   }, saveLabel));
 }
@@ -1090,33 +1114,33 @@ function RefAccordion({
   note
 }) {
   const [open, setOpen] = useState(false);
-  return /*#__PURE__*/React.createElement("div", {
+  return h("div", {
     className: "ref-acc"
-  }, /*#__PURE__*/React.createElement("button", {
+  }, h("button", {
     type: "button",
     className: "ref-acc-head",
     onClick: () => setOpen(o => !o)
-  }, /*#__PURE__*/React.createElement("span", null, title), /*#__PURE__*/React.createElement("span", {
+  }, h("span", null, title), h("span", {
     className: "ref-acc-chev" + (open ? ' open' : '')
-  }, "⌄")), open && /*#__PURE__*/React.createElement("div", {
+  }, "⌄")), open && h("div", {
     className: "ref-acc-body"
-  }, rows.map((r, i) => /*#__PURE__*/React.createElement("div", {
+  }, rows.map((r, i) => h("div", {
     className: "ref-row",
     key: i
-  }, /*#__PURE__*/React.createElement("span", {
+  }, h("span", {
     className: "ref-band"
-  }, r[0]), /*#__PURE__*/React.createElement("span", {
+  }, r[0]), h("span", {
     className: "ref-rate"
-  }, r[1]))), note && /*#__PURE__*/React.createElement("div", {
+  }, r[1]))), note && h("div", {
     className: "ref-note"
   }, note)));
 }
 function TaxReference() {
-  return /*#__PURE__*/React.createElement("div", {
+  return h("div", {
     className: "ref-sec"
-  }, /*#__PURE__*/React.createElement("h3", {
+  }, h("h3", {
     className: "ref-sec-h"
-  }, "Tax reference"), TAX_REFERENCE.map((t, i) => /*#__PURE__*/React.createElement(RefAccordion, {
+  }, "Tax reference"), TAX_REFERENCE.map((t, i) => h(RefAccordion, {
     key: i,
     title: t.title,
     rows: t.rows,
@@ -1129,15 +1153,17 @@ function displayName(listing, building) {
   if (base && unit) return base + ', ' + unit;
   return base || unit || 'Untitled listing';
 }
+// Phone numbers and emails are tappable.
+const asLink = v => /^\(\d{3}\) \d{3}-\d{4}/.test(v || '') ? h('a', { href: 'tel:' + v.replace(/ x.*/, '').replace(/\D/g, '') }, v) : /^\S+@\S+\.\S+$/.test(v || '') ? h('a', { href: 'mailto:' + v }, v) : v;
 function ROField({
   label,
   value
 }) {
-  return /*#__PURE__*/React.createElement("div", {
+  return h("div", {
     className: "fld-ro"
-  }, /*#__PURE__*/React.createElement("label", null, label), /*#__PURE__*/React.createElement("div", {
+  }, h("label", null, label), h("div", {
     className: 'val' + (value ? '' : ' empty-val')
-  }, value || 'Not set'));
+  }, asLink(value) || 'Not set'));
 }
 const CONTRACT_GROUPS = [{
   title: "Seller's attorney",
@@ -1179,21 +1205,21 @@ function ContactRO({
 }) {
   const [open, setOpen] = useState(false);
   const hasDetails = details.some(d => d.value);
-  return /*#__PURE__*/React.createElement("div", {
+  return h("div", {
     className: "contact-acc"
-  }, /*#__PURE__*/React.createElement("button", {
+  }, h("button", {
     type: "button",
     className: "contact-acc-head",
     onClick: () => hasDetails && setOpen(o => !o)
-  }, /*#__PURE__*/React.createElement("span", {
+  }, h("span", {
     className: "contact-acc-label"
-  }, label), /*#__PURE__*/React.createElement("span", {
+  }, label), h("span", {
     className: "contact-acc-name" + (name ? '' : ' empty-val')
-  }, name || 'Not set'), hasDetails && /*#__PURE__*/React.createElement("span", {
+  }, name || 'Not set'), hasDetails && h("span", {
     className: "contact-acc-chev" + (open ? ' open' : '')
-  }, "⌄")), open && hasDetails && /*#__PURE__*/React.createElement("div", {
+  }, "⌄")), open && hasDetails && h("div", {
     className: "contact-acc-body"
-  }, details.map((d, i) => /*#__PURE__*/React.createElement(ROField, {
+  }, details.map((d, i) => h(ROField, {
     key: i,
     label: d.label,
     value: d.value
@@ -1206,23 +1232,23 @@ function contractGroup(listing, editing, updateField, g, parts) {
       label: p.label,
       value: p.format ? applyFieldFormat(listing.fields[g.prefix + '_' + p.suffix], p.format) : listing.fields[g.prefix + '_' + p.suffix]
     }));
-    return /*#__PURE__*/React.createElement(ContactRO, {
+    return h(ContactRO, {
       key: g.prefix,
       label: g.title,
       name: listing.fields[g.prefix + '_name'],
       details: details
     });
   }
-  return /*#__PURE__*/React.createElement(React.Fragment, {
+  return h(React.Fragment, {
     key: g.prefix
-  }, /*#__PURE__*/React.createElement("div", {
+  }, h("div", {
     className: "contract-grp"
   }, g.title), parts.map(p => {
     const key = g.prefix + '_' + p.suffix;
-    return /*#__PURE__*/React.createElement("div", {
+    return h("div", {
       className: "fld",
       key: key
-    }, /*#__PURE__*/React.createElement("label", null, p.label), /*#__PURE__*/React.createElement("input", {
+    }, h("label", null, p.label), h("input", {
       type: p.type,
       placeholder: p.placeholder,
       value: listing.fields[key] || '',
@@ -1257,22 +1283,22 @@ function DealSection({
   const hasBroker2 = CONTRACT_PARTS.some(p => listing.fields[BROKER2.prefix + '_' + p.suffix]);
   const [showBroker2, setShowBroker2] = useState(false);
   const renderBroker2 = hasBroker2 || showBroker2;
-  return /*#__PURE__*/React.createElement("div", {
+  return h("div", {
     className: "sec"
-  }, /*#__PURE__*/React.createElement("h3", {
+  }, h("h3", {
     className: "sec-h"
-  }, "Deal terms"), editing ? DEAL_FIELDS.map(f => /*#__PURE__*/React.createElement("div", {
+  }, "Deal terms"), editing ? DEAL_FIELDS.map(f => h("div", {
     className: "fld",
     key: f.key
-  }, /*#__PURE__*/React.createElement("label", null, f.label), f.type === 'select' ? /*#__PURE__*/React.createElement("select", {
+  }, h("label", null, f.label), f.type === 'select' ? h("select", {
     value: listing.fields[f.key] || '',
     onChange: e => updateField(f.key, e.target.value)
-  }, /*#__PURE__*/React.createElement("option", {
+  }, h("option", {
     value: ""
-  }, "—"), f.options.map(o => /*#__PURE__*/React.createElement("option", {
+  }, "—"), f.options.map(o => h("option", {
     key: o,
     value: o
-  }, o))) : /*#__PURE__*/React.createElement("input", {
+  }, o))) : h("input", {
     placeholder: f.placeholder || '',
     value: listing.fields[f.key] || '',
     onChange: e => updateField(f.key, e.target.value),
@@ -1281,13 +1307,13 @@ function DealSection({
       const formatted = applyFieldFormat(e.target.value, f.format);
       if (formatted !== e.target.value) updateField(f.key, formatted);
     }
-  }))) : DEAL_FIELDS.map(f => /*#__PURE__*/React.createElement(ROField, {
+  }))) : DEAL_FIELDS.map(f => h(ROField, {
     key: f.key,
     label: f.label,
     value: listing.fields[f.key]
-  })), /*#__PURE__*/React.createElement("div", {
+  })), h("div", {
     className: "contract-subhead"
-  }, "Contacts"), CONTRACT_GROUPS.map(g => contractGroup(listing, editing, updateField, g)), renderBroker2 && contractGroup(listing, editing, updateField, BROKER2), editing && !renderBroker2 && /*#__PURE__*/React.createElement("button", {
+  }, "Contacts"), CONTRACT_GROUPS.map(g => contractGroup(listing, editing, updateField, g)), renderBroker2 && contractGroup(listing, editing, updateField, BROKER2), editing && !renderBroker2 && h("button", {
     className: "add-btn",
     onClick: () => setShowBroker2(true)
   }, "+ Add second buyer's broker"));
@@ -1325,21 +1351,21 @@ function SellerSection({
   const hasSeller2 = SELLER_PARTS.some(p => listing.fields[SELLER2.prefix + '_' + p.suffix]);
   const [showSeller2, setShowSeller2] = useState(false);
   const renderSeller2 = hasSeller2 || showSeller2;
-  return /*#__PURE__*/React.createElement("div", {
+  return h("div", {
     className: "sec"
-  }, /*#__PURE__*/React.createElement("h3", {
+  }, h("h3", {
     className: "sec-h"
-  }, "Seller"), editing ? /*#__PURE__*/React.createElement("div", {
+  }, "Seller"), editing ? h("div", {
     className: "fld"
-  }, /*#__PURE__*/React.createElement("label", null, "Owner entity"), /*#__PURE__*/React.createElement("input", {
+  }, h("label", null, "Owner entity"), h("input", {
     type: "text",
     placeholder: "LLC / trust (if applicable)",
     value: listing.fields.seller_entity || '',
     onChange: e => updateField('seller_entity', e.target.value)
-  })) : listing.fields.seller_entity && /*#__PURE__*/React.createElement(ROField, {
+  })) : listing.fields.seller_entity && h(ROField, {
     label: "Owner entity",
     value: listing.fields.seller_entity
-  }), SELLER_GROUPS.map(g => contractGroup(listing, editing, updateField, g, SELLER_PARTS)), (editing ? renderSeller2 : hasSeller2) && contractGroup(listing, editing, updateField, SELLER2, SELLER_PARTS), editing && !renderSeller2 && /*#__PURE__*/React.createElement("button", {
+  }), SELLER_GROUPS.map(g => contractGroup(listing, editing, updateField, g, SELLER_PARTS)), (editing ? renderSeller2 : hasSeller2) && contractGroup(listing, editing, updateField, SELLER2, SELLER_PARTS), editing && !renderSeller2 && h("button", {
     className: "add-btn",
     onClick: () => setShowSeller2(true)
   }, "+ Add second seller contact"));
@@ -1422,28 +1448,28 @@ function Detail({
       [key]: val
     }
   });
-  return /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
+  return h("div", null, h("div", {
     className: "back"
-  }, /*#__PURE__*/React.createElement("span", {
+  }, h("span", {
     onClick: onBack,
     style: {
       cursor: 'pointer'
     }
-  }, "‹ All listings"), /*#__PURE__*/React.createElement("div", {
+  }, "‹ All listings"), h("div", {
     className: "edit-bar"
-  }, /*#__PURE__*/React.createElement("span", {
+  }, h("span", {
     style: {
       fontSize: '11px',
       color: 'var(--text3)'
     }
-  }, saveLabel), /*#__PURE__*/React.createElement("button", {
+  }, saveLabel), h("button", {
     className: 'edit-toggle' + (editing ? ' editing' : ''),
     onClick: () => setEditing(!editing)
-  }, editing ? 'Done' : 'Edit'))), editing && /*#__PURE__*/React.createElement("div", {
+  }, editing ? 'Done' : 'Edit'))), editing && h("div", {
     className: "editing-banner"
-  }, "Editing — changes save automatically"), /*#__PURE__*/React.createElement("div", {
+  }, "Editing — changes save automatically"), h("div", {
     className: "hero"
-  }, editing ? /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("input", {
+  }, editing ? h(React.Fragment, null, h("input", {
     className: "addr-input",
     placeholder: "Building address…",
     value: building ? building.name || '' : listing.address || '',
@@ -1452,7 +1478,7 @@ function Detail({
     }) : updateListing({
       address: e.target.value
     })
-  }), /*#__PURE__*/React.createElement("input", {
+  }), h("input", {
     className: "addr-input",
     style: {
       fontSize: '15px',
@@ -1464,20 +1490,11 @@ function Detail({
     onChange: e => updateListing({
       unit: e.target.value
     })
-  })) : /*#__PURE__*/React.createElement("div", {
+  })) : h("div", {
     className: "hero-addr-ro"
-  }, displayName(listing, building)), building && /*#__PURE__*/React.createElement("div", {
-    className: "hero-bldg"
-  }, /*#__PURE__*/React.createElement("span", {
-    className: "bldg-tag"
-  }, building.name), " ", /*#__PURE__*/React.createElement("span", {
-    style: {
-      fontSize: '13px',
-      color: 'var(--text2)'
-    }
-  }, building.area || '')), /*#__PURE__*/React.createElement("div", {
+  }, displayName(listing, building)), building && building.area && h("div", { className: "hero-area" }, building.area), !editing && h("div", { className: "hero-price" }, listing.fields.price || 'No price yet'), !editing && h("div", { className: "hero-meta" }, h("span", { className: "st s-" + listing.status }, STATUS_LABELS[listing.status]), [listing.fields.beds && listing.fields.beds + ' BR', listing.fields.baths && listing.fields.baths + ' BA', listing.fields.sqft && listing.fields.sqft + ' sf'].filter(Boolean).map(x => h("span", { key: x }, x))), editing && h("div", {
     className: "status-pick"
-  }, ['coming_soon', 'active', 'contract_out', 'contract', 'sold', 'archived'].map(s => /*#__PURE__*/React.createElement("button", {
+  }, ['coming_soon', 'active', 'contract_out', 'contract', 'sold', 'archived'].map(s => h("button", {
     key: s,
     disabled: !editing,
     className: listing.status === s ? 'on-' + s : '',
@@ -1493,26 +1510,26 @@ function Detail({
         status: s
       });
     }
-  }, STATUS_LABELS[s])))), DEAL_STATUSES.includes(listing.status) && /*#__PURE__*/React.createElement(DealSection, {
+  }, STATUS_LABELS[s])))), DEAL_STATUSES.includes(listing.status) && h(DealSection, {
     listing: listing,
     editing: editing,
     updateField: updateField
-  }), /*#__PURE__*/React.createElement("div", {
+  }), h("div", {
     className: "sec"
-  }, /*#__PURE__*/React.createElement("h3", {
+  }, h("h3", {
     className: "sec-h"
-  }, "Unit details"), editing ? /*#__PURE__*/React.createElement(React.Fragment, null, LISTING_FIELDS.map(f => /*#__PURE__*/React.createElement("div", {
+  }, "Unit details"), editing ? h(React.Fragment, null, LISTING_FIELDS.map(f => h("div", {
     className: "fld",
     key: f.key
-  }, /*#__PURE__*/React.createElement("label", null, f.label), f.type === 'select' ? /*#__PURE__*/React.createElement("select", {
+  }, h("label", null, f.label), f.type === 'select' ? h("select", {
     value: listing.fields[f.key] || '',
     onChange: e => updateField(f.key, e.target.value)
-  }, /*#__PURE__*/React.createElement("option", {
+  }, h("option", {
     value: ""
-  }, "—"), f.options.map(o => /*#__PURE__*/React.createElement("option", {
+  }, "—"), f.options.map(o => h("option", {
     key: o,
     value: o
-  }, o))) : /*#__PURE__*/React.createElement("input", {
+  }, o))) : h("input", {
     placeholder: f.placeholder || '',
     value: listing.fields[f.key] || '',
     onChange: e => updateField(f.key, e.target.value),
@@ -1521,16 +1538,16 @@ function Detail({
       const formatted = applyFieldFormat(e.target.value, f.format);
       if (formatted !== e.target.value) updateField(f.key, formatted);
     }
-  }))), /*#__PURE__*/React.createElement("div", {
+  }))), h("div", {
     className: "fld"
-  }, /*#__PURE__*/React.createElement("label", null, "StreetEasy link"), /*#__PURE__*/React.createElement("input", {
+  }, h("label", null, "StreetEasy link"), h("input", {
     placeholder: "https://streeteasy.com/...",
     value: listing.fields.streeteasy_url || '',
     onChange: e => updateField('streeteasy_url', e.target.value)
-  })), listing.customFields.map((cf, i) => /*#__PURE__*/React.createElement("div", {
+  })), listing.customFields.map((cf, i) => h("div", {
     className: "fld",
     key: 'cf' + i
-  }, /*#__PURE__*/React.createElement("input", {
+  }, h("input", {
     style: {
       width: '116px',
       flex: 'none'
@@ -1540,18 +1557,18 @@ function Detail({
     onChange: e => updateCustom(i, {
       label: e.target.value
     })
-  }), /*#__PURE__*/React.createElement("input", {
+  }), h("input", {
     placeholder: "Value",
     value: cf.value || '',
     onChange: e => updateCustom(i, {
       value: e.target.value
     })
-  }), /*#__PURE__*/React.createElement("button", {
+  }), h("button", {
     className: "icon-btn",
     onClick: () => updateListing({
       customFields: listing.customFields.filter((_, x) => x !== i)
     })
-  }, "×"))), /*#__PURE__*/React.createElement("button", {
+  }, "×"))), h("button", {
     className: "add-btn",
     onClick: () => updateListing({
       customFields: [...listing.customFields, {
@@ -1559,47 +1576,47 @@ function Detail({
         value: ''
       }]
     })
-  }, "+ Add field")) : /*#__PURE__*/React.createElement(React.Fragment, null, LISTING_FIELDS.map(f => /*#__PURE__*/React.createElement(ROField, {
+  }, "+ Add field")) : h(React.Fragment, null, LISTING_FIELDS.filter(f => f.key !== "price").map(f => h(ROField, {
     key: f.key,
     label: f.label,
     value: listing.fields[f.key]
-  })), listing.customFields.filter(cf => cf.label || cf.value).map((cf, i) => /*#__PURE__*/React.createElement(ROField, {
+  })), listing.customFields.filter(cf => cf.label || cf.value).map((cf, i) => h(ROField, {
     key: 'cf' + i,
     label: cf.label || '—',
     value: cf.value
-  })), streetEasyUrl(listing.fields.streeteasy_url) && /*#__PURE__*/React.createElement("a", {
+  })), streetEasyUrl(listing.fields.streeteasy_url) && h("a", {
     className: "se-btn",
     href: streetEasyUrl(listing.fields.streeteasy_url),
     target: "_blank",
     rel: "noopener noreferrer"
-  }, "View on StreetEasy ↗"), ellimanUrl(listing.ellimanId) && /*#__PURE__*/React.createElement("button", {
+  }, "View on StreetEasy ↗"), ellimanUrl(listing.ellimanId) && h("button", {
     className: "qr-btn",
     type: "button",
     title: ellimanUrl(listing.ellimanId),
     onClick: () => downloadEllimanQR(listing.ellimanId, displayName(listing, building))
-  }, "Download Elliman QR code ↓"))), /*#__PURE__*/React.createElement(SellerSection, {
+  }, "Download Elliman QR code ↓"))), h(SellerSection, {
     listing: listing,
     editing: editing,
     updateField: updateField
-  }), /*#__PURE__*/React.createElement("div", {
+  }), h("div", {
     className: "sec"
-  }, /*#__PURE__*/React.createElement("h3", {
+  }, h("h3", {
     className: "sec-h"
-  }, "Notes ", /*#__PURE__*/React.createElement("span", {
+  }, "Notes ", h("span", {
     className: "src"
-  }, "always editable")), listing.notes.map((n, i) => /*#__PURE__*/React.createElement("div", {
+  }, "always editable")), listing.notes.map((n, i) => h("div", {
     className: "note",
     key: n.id || i
-  }, /*#__PURE__*/React.createElement("textarea", {
+  }, h("textarea", {
     value: n.text || '',
     placeholder: "Add a note…",
     onChange: e => updateNote(i, e.target.value)
-  }), /*#__PURE__*/React.createElement("button", {
+  }), h("button", {
     className: "icon-btn",
     onClick: () => updateListing({
       notes: listing.notes.filter((_, x) => x !== i)
     })
-  }, "×"))), /*#__PURE__*/React.createElement("button", {
+  }, "×"))), h("button", {
     className: "add-btn",
     onClick: () => updateListing({
       notes: [...listing.notes, {
@@ -1607,15 +1624,15 @@ function Detail({
         text: ''
       }]
     })
-  }, "+ Add note")), building ? /*#__PURE__*/React.createElement("div", {
+  }, "+ Add note")), building ? h("div", {
     className: "sec"
-  }, /*#__PURE__*/React.createElement("h3", {
+  }, h("h3", {
     className: "sec-h"
-  }, "Building info ", /*#__PURE__*/React.createElement("span", {
+  }, "Building info ", h("span", {
     className: "src"
-  }, "shared · ", building.name)), editing ? /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("div", {
+  }, "shared · ", building.name)), editing ? h(React.Fragment, null, h("div", {
     className: "bldg-controls"
-  }, /*#__PURE__*/React.createElement("button", {
+  }, h("button", {
     className: "bldg-ctrl-btn",
     onClick: () => updateListing({
       buildingId: null
@@ -1623,11 +1640,11 @@ function Detail({
   }, "Unlink from building"), (() => {
     const others = Object.values(data.listings).filter(x => x.buildingId === building.id && x.id !== listing.id);
     if (others.length > 0) {
-      return /*#__PURE__*/React.createElement("span", {
+      return h("span", {
         className: "bldg-ctrl-note"
       }, "Used by ", others.length, " other listing", others.length > 1 ? 's' : '', " — can't delete");
     }
-    return /*#__PURE__*/React.createElement("button", {
+    return h("button", {
       className: "bldg-ctrl-btn danger",
       onClick: () => {
         if (window.confirm('Delete the building "' + (building.name || 'this building') + '"? This removes its shared info. The listing stays but will be unlinked.')) {
@@ -1649,26 +1666,26 @@ function Detail({
         }
       }
     }, "Delete building");
-  })()), BUILDING_FIELDS.map(f => /*#__PURE__*/React.createElement("div", {
+  })()), BUILDING_FIELDS.map(f => h("div", {
     className: "fld",
     key: f.key
-  }, /*#__PURE__*/React.createElement("label", null, f.label), f.type === 'select' ? /*#__PURE__*/React.createElement("select", {
+  }, h("label", null, f.label), f.type === 'select' ? h("select", {
     value: building.fields[f.key] || '',
     onChange: e => updateBField(f.key, e.target.value)
-  }, /*#__PURE__*/React.createElement("option", {
+  }, h("option", {
     value: ""
-  }, "—"), f.options.map(o => /*#__PURE__*/React.createElement("option", {
+  }, "—"), f.options.map(o => h("option", {
     key: o,
     value: o
-  }, o))) : /*#__PURE__*/React.createElement("input", {
+  }, o))) : h("input", {
     type: f.type,
     placeholder: f.placeholder || '',
     value: building.fields[f.key] || '',
     onChange: e => updateBField(f.key, f.format === 'phone' ? formatPhone(e.target.value) : e.target.value)
-  }))), (building.customFields || []).map((cf, i) => /*#__PURE__*/React.createElement("div", {
+  }))), (building.customFields || []).map((cf, i) => h("div", {
     className: "fld",
     key: 'bcf' + i
-  }, /*#__PURE__*/React.createElement("input", {
+  }, h("input", {
     style: {
       width: '116px',
       flex: 'none'
@@ -1685,7 +1702,7 @@ function Detail({
         customFields: arr
       });
     }
-  }), /*#__PURE__*/React.createElement("input", {
+  }), h("input", {
     placeholder: "Value",
     value: cf.value || '',
     onChange: e => {
@@ -1698,12 +1715,12 @@ function Detail({
         customFields: arr
       });
     }
-  }), /*#__PURE__*/React.createElement("button", {
+  }), h("button", {
     className: "icon-btn",
     onClick: () => updateBuilding({
       customFields: building.customFields.filter((_, x) => x !== i)
     })
-  }, "×"))), /*#__PURE__*/React.createElement("button", {
+  }, "×"))), h("button", {
     className: "add-btn",
     onClick: () => updateBuilding({
       customFields: [...(building.customFields || []), {
@@ -1711,21 +1728,21 @@ function Detail({
         value: ''
       }]
     })
-  }, "+ Add building field"), /*#__PURE__*/React.createElement("h3", {
+  }, "+ Add building field"), h("h3", {
     className: "sec-h",
     style: {
       marginTop: '18px'
     }
-  }, "Amenities"), /*#__PURE__*/React.createElement("div", {
+  }, "Amenities"), h("div", {
     className: "fld"
-  }, /*#__PURE__*/React.createElement("label", null, "Location"), /*#__PURE__*/React.createElement("input", {
+  }, h("label", null, "Location"), h("input", {
     placeholder: "e.g. 2nd floor, north tower",
     value: building.fields.amenities_location || '',
     onChange: e => updateBField('amenities_location', e.target.value)
-  })), (building.amenities || []).map((a, i) => /*#__PURE__*/React.createElement("div", {
+  })), (building.amenities || []).map((a, i) => h("div", {
     className: "amenity-row",
     key: 'am' + i
-  }, /*#__PURE__*/React.createElement("input", {
+  }, h("input", {
     className: "aname",
     placeholder: "Amenity",
     value: a.name || '',
@@ -1739,7 +1756,7 @@ function Detail({
         amenities: arr
       });
     }
-  }), /*#__PURE__*/React.createElement("input", {
+  }), h("input", {
     placeholder: "Fee (opt.)",
     value: a.fee || '',
     onChange: e => {
@@ -1752,12 +1769,12 @@ function Detail({
         amenities: arr
       });
     }
-  }), /*#__PURE__*/React.createElement("button", {
+  }), h("button", {
     className: "icon-btn",
     onClick: () => updateBuilding({
       amenities: building.amenities.filter((_, x) => x !== i)
     })
-  }, "×"))), /*#__PURE__*/React.createElement("button", {
+  }, "×"))), h("button", {
     className: "add-btn",
     onClick: () => updateBuilding({
       amenities: [...(building.amenities || []), {
@@ -1765,39 +1782,39 @@ function Detail({
         fee: ''
       }]
     })
-  }, "+ Add amenity")) : /*#__PURE__*/React.createElement(React.Fragment, null, BUILDING_FIELDS.map(f => /*#__PURE__*/React.createElement(ROField, {
+  }, "+ Add amenity")) : h(React.Fragment, null, BUILDING_FIELDS.map(f => h(ROField, {
     key: f.key,
     label: f.label,
     value: f.format === 'phone' ? formatPhone(building.fields[f.key]) : building.fields[f.key]
-  })), (building.customFields || []).filter(cf => cf.label || cf.value).map((cf, i) => /*#__PURE__*/React.createElement(ROField, {
+  })), (building.customFields || []).filter(cf => cf.label || cf.value).map((cf, i) => h(ROField, {
     key: 'bcf' + i,
     label: cf.label || '—',
     value: cf.value
-  })), ((building.amenities || []).filter(a => a.name).length > 0 || building.fields.amenities_location) && /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("h3", {
+  })), ((building.amenities || []).filter(a => a.name).length > 0 || building.fields.amenities_location) && h(React.Fragment, null, h("h3", {
     className: "sec-h",
     style: {
       marginTop: '18px'
     }
-  }, "Amenities"), building.fields.amenities_location && /*#__PURE__*/React.createElement(ROField, {
+  }, "Amenities"), building.fields.amenities_location && h(ROField, {
     label: "Location",
     value: building.fields.amenities_location
-  }), (building.amenities || []).filter(a => a.name).map((a, i) => /*#__PURE__*/React.createElement("div", {
+  }), (building.amenities || []).filter(a => a.name).map((a, i) => h("div", {
     className: "amenity-ro",
     key: 'amro' + i
-  }, /*#__PURE__*/React.createElement("span", null, a.name), a.fee && /*#__PURE__*/React.createElement("span", {
+  }, h("span", null, a.name), a.fee && h("span", {
     className: "afee-ro"
-  }, a.fee)))))) : /*#__PURE__*/React.createElement("div", {
+  }, a.fee)))))) : h("div", {
     className: "sec"
-  }, /*#__PURE__*/React.createElement("h3", {
+  }, h("h3", {
     className: "sec-h"
-  }, "Building info"), editing ? /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("p", {
+  }, "Building info"), editing ? h(React.Fragment, null, h("p", {
     style: {
       fontSize: '13px',
       color: 'var(--text2)',
       lineHeight: 1.5,
       margin: '0 0 10px'
     }
-  }, "Not linked to a building yet. Link to share building info across units."), /*#__PURE__*/React.createElement(BuildingPicker, {
+  }, "Not linked to a building yet. Link to share building info across units."), h(BuildingPicker, {
     buildings: data.buildings,
     onPick: bid => updateListing({
       buildingId: bid
@@ -1828,24 +1845,24 @@ function Detail({
         }
       });
     }
-  })) : /*#__PURE__*/React.createElement("p", {
+  })) : h("p", {
     style: {
       fontSize: '13px',
       color: 'var(--text3)',
       fontStyle: 'italic',
       margin: 0
     }
-  }, "Not linked to a building.")), editing && /*#__PURE__*/React.createElement("div", {
+  }, "Not linked to a building.")), editing && h("div", {
     className: "sec",
     style: {
       borderBottom: 'none'
     }
-  }, /*#__PURE__*/React.createElement("button", {
+  }, h("button", {
     className: "delete-listing-btn",
     onClick: () => setConfirmDel(true)
-  }, "Delete this listing")), /*#__PURE__*/React.createElement("div", {
+  }, "Delete this listing")), h("div", {
     className: "save-state"
-  }, editing ? 'Tap Done when finished' : 'Read-only — tap Edit to make changes'), confirmDel && /*#__PURE__*/React.createElement(ConfirmModal, {
+  }, editing ? 'Tap Done when finished' : 'Read-only — tap Edit to make changes'), confirmDel && h(ConfirmModal, {
     title: "Delete listing?",
     message: 'This will permanently remove "' + (listing.address || 'this listing') + '". This cannot be undone.',
     onCancel: () => setConfirmDel(false),
@@ -1853,7 +1870,7 @@ function Detail({
       setConfirmDel(false);
       onDelete();
     }
-  }), confirmClear && /*#__PURE__*/React.createElement(ConfirmModal, {
+  }), confirmClear && h(ConfirmModal, {
     title: "Delete contract info?",
     message: "Switching to Active will permanently delete this listing's Deal terms — contract price, financing, and all attorney/broker contacts. This cannot be undone.",
     onCancel: () => setConfirmClear(false),
@@ -1870,7 +1887,7 @@ function Detail({
     }
   }));
 }
-ReactDOM.createRoot(document.getElementById('root')).render(/*#__PURE__*/React.createElement(Root, null));
+ReactDOM.createRoot(document.getElementById('root')).render(h(Root, null));
 </script>
 </body>
 </html>
