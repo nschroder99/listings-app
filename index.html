@@ -172,6 +172,14 @@
   .ref-disclaimer { font-size: 11px; color: var(--text3); line-height: 1.45; margin-top: 14px; font-style: italic; }
   .topbar-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
   .signout-btn { background: transparent; border: none; color: var(--text2); font-size: 13px; cursor: pointer; padding: 0; }
+  .shoot { padding: 16px; border-bottom: 0.5px solid var(--border); }
+  .shoot-top { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+  .shoot-name { font-size: 16px; font-weight: 600; line-height: 1.3; overflow-wrap: anywhere; }
+  .shoot-state { font-size: 12px; color: var(--text2); white-space: nowrap; }
+  .shoot-msg { font-size: 14px; color: var(--text2); line-height: 1.5; margin-top: 4px; white-space: pre-line; overflow-wrap: anywhere; }
+  .shoot-btn { width: 100%; min-height: 46px; margin-top: 12px; border: none; border-radius: 8px; background: #185FA5; color: #fff; font-size: 15px; font-weight: 600; cursor: pointer; }
+  .shoot-btn.warn { background: transparent; color: var(--text); border: 1px solid var(--border2); }
+  .shoot-btn:disabled { opacity: 0.55; cursor: default; }
   .signin { padding: 48px 24px; }
   .signin h2 { font-size: 20px; font-weight: 600; margin: 0 0 8px; }
   .signin p { font-size: 14px; color: var(--text2); line-height: 1.5; margin: 0 0 20px; text-wrap: pretty; }
@@ -742,6 +750,7 @@ async function signOut() {
   if (!window.confirm('Sign out on this device? You’ll need a new email code to get back in.')) return;
   try {
     localStorage.removeItem(STORAGE_KEY);
+    localStorage.removeItem('showing_assistant_photos');
   } catch (e) {}
   await sb.auth.signOut();
   window.location.reload();
@@ -768,9 +777,73 @@ function Root() {
   if (!session) return /*#__PURE__*/React.createElement(SignIn, null);
   return /*#__PURE__*/React.createElement(App, null);
 }
+// Photos tab: shoots the Mac has found and is asking about (~/Applications/photo-pipeline). Only photo owners
+// see the tab, and the database returns nothing to anyone else (crm-automation/supabase-photos.sql).
+const SHOOT_STATES = { asking: 'Ready to send', working: 'In progress', stopped: 'Needs you', done: 'Finished' };
+function Photos() {
+  const [rows, setRows] = useState(null);
+  const [err, setErr] = useState('');
+  const [busy, setBusy] = useState(null);
+  const load = useCallback(async () => {
+    const { data, error } = await sb.from('photo_shoots').select('id,name,state,message,button,code,approved_code,updated_at').order('updated_at', { ascending: false }).limit(60);
+    if (error) return setErr('Couldn’t load your shoots. Trying again shortly.');
+    setErr('');
+    setRows(data);
+  }, []);
+  useEffect(() => {
+    load();
+    const tick = () => { if (!document.hidden) load(); };
+    const iv = setInterval(tick, 10000);
+    document.addEventListener('visibilitychange', tick);
+    return () => { clearInterval(iv); document.removeEventListener('visibilitychange', tick); };
+  }, [load]);
+  const approve = async s => {
+    setBusy(s.id);
+    const { data, error } = await sb.rpc('approve_shoot', { p_id: s.id, p_code: s.code });
+    await load();
+    setBusy(null);
+    if (error) setErr('That didn’t go through. Try again.');
+    else if (!data) setErr('That shoot just changed. Check the new count before sending.');
+  };
+  const h = React.createElement;
+  if (!rows) return h('div', { className: 'empty' }, err || 'Loading…');
+  const order = ['stopped', 'asking', 'working', 'done'];
+  const sorted = rows.slice().sort((a, b) => order.indexOf(a.state) - order.indexOf(b.state));
+  return h('div', null,
+    err && h('div', { className: 'sync-banner', onClick: load }, err),
+    !sorted.length && h('div', { className: 'empty' }, 'No shoots yet.', h('br'), 'Put a folder in Fotello → Drop shoots here on the Mac.'),
+    sorted.map(s => {
+      const sent = s.code && s.approved_code === s.code;
+      return h('div', { key: s.id, className: 'shoot' },
+        h('div', { className: 'shoot-top' }, h('div', { className: 'shoot-name' }, s.name),
+          h('div', { className: 'shoot-state' }, s.state === 'done' ? new Date(s.updated_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : SHOOT_STATES[s.state])),
+        h('div', { className: 'shoot-msg' }, s.message),
+        s.button && s.code && h('button', { className: 'shoot-btn' + (s.state === 'stopped' ? ' warn' : ''), disabled: sent || busy === s.id, onClick: () => approve(s) },
+          sent ? 'Approved. The Mac will start within a minute.' : busy === s.id ? 'Sending…' : s.button));
+    }));
+}
+// Remembered per device so the tab doesn't pop in late; the database still decides what it can load.
+function usePhotoOwner() {
+  const [owner, setOwner] = useState(() => { try { return localStorage.getItem('showing_assistant_photos') === '1'; } catch (e) { return false; } });
+  useEffect(() => {
+    sb.rpc('is_photo_owner').then(({ data, error }) => {
+      if (error) return;
+      setOwner(!!data);
+      try { data ? localStorage.setItem('showing_assistant_photos', '1') : localStorage.removeItem('showing_assistant_photos'); } catch (e) {}
+    });
+  }, []);
+  return owner;
+}
 function App() {
   const [data, setData] = useState(null);
-  const [tab, setTab] = useState('active');
+  const photoOwner = usePhotoOwner();
+  const [pickedTab, setTab] = useState(() => window.location.hash === '#photos' ? 'photos' : 'active');
+  const tab = pickedTab === 'photos' && !photoOwner ? 'active' : pickedTab;
+  useEffect(() => {
+    const go = () => { if (window.location.hash === '#photos') { setOpenId(null); setTab('photos'); } };
+    window.addEventListener('hashchange', go);
+    return () => window.removeEventListener('hashchange', go);
+  }, []);
   const [filter, setFilter] = useState('all');
   const [closedFilter, setClosedFilter] = useState('all');
   const [search, setSearch] = useState('');
@@ -856,7 +929,7 @@ function App() {
       }
     });
   }
-  const inTab = Object.values(data.listings).filter(l => tab === 'active' ? !CLOSED_STATUSES.includes(l.status) : CLOSED_STATUSES.includes(l.status));
+  const inTab = Object.values(data.listings).filter(l => tab !== 'closed' ? !CLOSED_STATUSES.includes(l.status) : CLOSED_STATUSES.includes(l.status));
   const filtered = inTab.filter(l => {
     // Each tab keeps its own status filter, so one tab's filter can never
     // hide the other tab's listings.
@@ -890,12 +963,7 @@ function App() {
   });
   const activeCount = Object.values(data.listings).filter(l => !CLOSED_STATUSES.includes(l.status)).length;
   const closedCount = Object.values(data.listings).filter(l => CLOSED_STATUSES.includes(l.status)).length;
-  return /*#__PURE__*/React.createElement("div", null, lastSyncError && /*#__PURE__*/React.createElement("div", {
-    className: "sync-banner",
-    onClick: () => {
-      window.location.reload();
-    }
-  }, "⚠ Working offline — ", lastSyncError, ". Tap to retry."), /*#__PURE__*/React.createElement("div", {
+  const topbar = /*#__PURE__*/React.createElement("div", {
     className: "topbar"
   }, /*#__PURE__*/React.createElement("div", {
     className: "topbar-head"
@@ -912,7 +980,17 @@ function App() {
   }, "Current (", activeCount, ")"), /*#__PURE__*/React.createElement("button", {
     className: tab === 'closed' ? 'on' : '',
     onClick: () => setTab('closed')
-  }, "Closed (", closedCount, ")"))), /*#__PURE__*/React.createElement("div", {
+  }, "Closed (", closedCount, ")"), photoOwner && React.createElement("button", {
+    className: tab === 'photos' ? 'on' : '',
+    onClick: () => setTab('photos')
+  }, "Photos")));
+  if (tab === 'photos' && photoOwner) return React.createElement('div', null, topbar, React.createElement(Photos, null));
+  return /*#__PURE__*/React.createElement("div", null, lastSyncError && /*#__PURE__*/React.createElement("div", {
+    className: "sync-banner",
+    onClick: () => {
+      window.location.reload();
+    }
+  }, "⚠ Working offline — ", lastSyncError, ". Tap to retry."), topbar, /*#__PURE__*/React.createElement("div", {
     className: "search"
   }, /*#__PURE__*/React.createElement("input", {
     placeholder: "Search address or building…",
